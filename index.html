@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 77 - Parámetro de Ruta :id</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        input, button { padding: 8px 12px; margin-right: 6px; }
+        pre { background: #f3f4f6; padding: 14px; border-radius: 8px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 77: GET /api/usuarios/:id</h1>
+    <input type="number" id="inputId" placeholder="ID (ej. 1, 2, 3)" min="1">
+    <button id="btnBuscar">Buscar usuario</button>
+    <pre id="resultado-usuario"></pre>
+
+    <script>
+        const usuarios = [
+            { id: 1, nombre: "Valentina Ruiz", correo: "valentina@ejemplo.com" },
+            { id: 2, nombre: "Mateo Sosa", correo: "mateo@ejemplo.com" },
+            { id: 3, nombre: "Camila Vega", correo: "camila@ejemplo.com" }
+        ];
+
+        function buscarUsuarioPorId(idParam) {
+            const idNum = Number(idParam);
+            const encontrado = usuarios.find((u) => u.id === idNum);
+            if (!encontrado) {
+                return { status: 404, body: { error: `Usuario con id ${idParam} no encontrado` } };
+            }
+            return { status: 200, body: encontrado };
+        }
+
+        document.getElementById("btnBuscar").addEventListener("click", () => {
+            const idIngresado = document.getElementById("inputId").value;
+            const res = buscarUsuarioPorId(idIngresado);
+            console.log(res);
+            document.getElementById("resultado-usuario").textContent =
+                `Status: ${res.status}\n${JSON.stringify(res.body, null, 2)}`;
+        });
+    </script>
+</body>
+</html>
